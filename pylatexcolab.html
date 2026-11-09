@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor Python + LaTeX (Firebase Realtime)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5d6670;--bd:#d9dee4;--ac:#2563eb;--code:#f1f3f6;--ok:#16794c;--er:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2126;--tx:#e8ebee;--mu:#98a2ad;--bd:#343b43;--ac:#6ea0ff;--code:#12151a;--ok:#4ac78a;--er:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+input,textarea{background:var(--code);color:var(--tx);border:1px solid var(--bd);border-radius:8px;font:inherit}
+input{padding:7px 10px;width:150px;background:var(--card)}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit}
+button.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+button:disabled{opacity:.5}
+.grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;min-width:0}
+.card h2{font-size:13px;margin:0 0 6px;color:var(--mu);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px}
+textarea{width:100%;min-height:220px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;resize:vertical;tab-size:4}
+pre,.prev{background:var(--code);border-radius:8px;padding:8px;margin:6px 0 0;min-height:60px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:13px}
+.prev{font-size:16px}
+.st{font-size:13px;color:var(--mu)}
+</style>
+</head>
+<body>
+<h1>Editor Python + LaTeX (Firebase Realtime)</h1>
+<div class="bar">
+  <input id="name" placeholder="nama Anda" maxlength="20">
+  <input id="room" placeholder="kode ruang" maxlength="30">
+  <button id="join">Masuk ruang</button>
+  <button id="share" class="sec">Salin tautan</button>
+</div>
+<div class="bar"><span id="st" class="st">Belum tersambung.</span></div>
+<div class="grid">
+  <div class="card">
+    <h2><span>Kode Python</span><span><button id="run" class="sec">Jalankan</button> <button id="pub" class="sec">Bagikan keluaran</button></span></h2>
+    <textarea id="py" spellcheck="false"></textarea>
+    <pre id="out">Keluaran muncul di sini.</pre>
+  </div>
+  <div class="card">
+    <h2><span>Teks LaTeX</span><span class="st" id="peers"></span></h2>
+    <textarea id="tex" spellcheck="false"></textarea>
+    <div id="prev" class="prev"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js';
+import {getDatabase, ref, onValue, set, update, remove, onDisconnect, serverTimestamp}
+  from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js';
+
+// ====== 1. ISI DENGAN firebaseConfig PROYEK ANDA (Project settings > Your apps > Web) ======
+const firebaseConfig = {
+  apiKey: 'AIzaSyCS-04HW1WAL3aLJkA7Zrmz2iedWVeaKKk',
+  authDomain: 'helpful-rope-333907.firebaseapp.com',
+  databaseURL: 'https://helpful-rope-333907-default-rtdb.firebaseio.com',   // alamat Realtime Database
+  projectId: 'helpful-rope-333907',
+  appId: '1:854982010261:web:586875587b2a81f679829c'
+};
+// ========================================================================================
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const st = (t, c) => { $('st').textContent = t; $('st').style.color = c || 'var(--mu)'; };
+const FIELDS = {py: $('py'), tex: $('tex')};
+const DEFAULTS = {
+  py: "import sympy as sp\nx = sp.symbols('x')\nf = sp.integrate(x**2 * sp.sin(x), x)\nprint('$$' + sp.latex(f) + '$$')\nprint('Hasil:', f)",
+  tex: String.raw`Rumus kuadrat: $x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}$
+
+$$\int_a^b f(x)\,dx = F(b)-F(a)$$`
+};
+
+// Render teks campuran $...$ dan $$...$$ dengan KaTeX
+function mix(src){
+  const parts = [];
+  const s = src.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (m, d, i) => {
+    const disp = d !== undefined;
+    parts.push(katex.renderToString(disp ? d : i, {displayMode: disp, throwOnError: false}));
+    return '\u0000' + (parts.length - 1) + '\u0000';
+  });
+  return esc(s).replace(/\u0000(\d+)\u0000/g, (m, n) => parts[+n]);
+}
+const drawTex = () => { $('prev').innerHTML = mix(FIELDS.tex.value); };
+
+// Terapkan teks dari jauh sambil menjaga posisi kursor (dicari dari awalan/akhiran yang sama)
+function applyRemote(el, next){
+  const old = el.value;
+  if (old === next) return;
+  let p = 0; while (p < old.length && p < next.length && old[p] === next[p]) p++;
+  let s = 0; while (s < old.length - p && s < next.length - p && old[old.length-1-s] === next[next.length-1-s]) s++;
+  const shift = pos => pos <= p ? pos : pos >= old.length - s ? pos + next.length - old.length : p;
+  const a = shift(el.selectionStart), b = shift(el.selectionEnd);
+  el.value = next;
+  if (document.activeElement === el) el.setSelectionRange(a, b);
+}
+
+let app, db, uid = null, room = '', unsubs = [], timers = {};
+
+async function start(){
+  if (firebaseConfig.apiKey.startsWith('ISI')){ st('Isi firebaseConfig di bagian atas script terlebih dahulu.', 'var(--er)'); return false; }
+  app = initializeApp(firebaseConfig);
+  db = getDatabase(app);
+  // Tanpa Authentication: id acak per tab (tetap sama saat halaman dimuat ulang)
+  uid = sessionStorage.getItem('uid') || Math.random().toString(36).slice(2, 10);
+  sessionStorage.setItem('uid', uid);
+  return true;
+}
+
+async function join(){
+  const code = $('room').value.trim().replace(/[^A-Za-z0-9-]/g, '');
+  if (!code){ st('Isi kode ruang dahulu.', 'var(--er)'); return; }
+  if (!uid && !(await start())) return;
+  unsubs.forEach(u => u()); unsubs = []; room = code; location.hash = code;
+  const base = 'rooms/' + code;
+
+  // Dokumen: tiap bidang disimpan terpisah di rooms/<kode>/docs/<bidang>
+  for (const f of ['py', 'tex']){
+    unsubs.push(onValue(ref(db, base + '/docs/' + f), snap => {
+      const d = snap.val();
+      if (!d){ set(ref(db, base + '/docs/' + f), {v: DEFAULTS[f], by: uid, t: serverTimestamp()}); return; }
+      if (d.by === uid || timers[f]) return;      // abaikan gema tulisan sendiri atau saat sedang mengetik
+      applyRemote(FIELDS[f], d.v);
+      if (f === 'tex') drawTex();
+    }, e => st('Gagal membaca: ' + e.code, 'var(--er)')));
+  }
+
+  // Kehadiran: tiap peserta menulis dirinya, otomatis terhapus saat keluar
+  const me = ref(db, base + '/presence/' + uid);
+  await set(me, {name: $('name').value.trim() || 'Anon-' + uid.slice(0, 4), t: serverTimestamp()});
+  onDisconnect(me).remove();
+  unsubs.push(() => remove(me));
+  unsubs.push(onValue(ref(db, base + '/presence'), snap => {
+    const names = Object.values(snap.val() || {}).map(p => p.name);
+    $('peers').textContent = names.length + ' online: ' + names.join(', ');
+  }));
+
+  // Keluaran yang dibagikan
+  unsubs.push(onValue(ref(db, base + '/out'), snap => {
+    const o = snap.val();
+    if (o && o.by !== uid) $('out').textContent = '[' + o.name + '] ' + o.text;
+  }));
+
+  // Status koneksi Firebase
+  unsubs.push(onValue(ref(db, '.info/connected'), snap =>
+    snap.val() ? st('Tersambung ke ruang "' + code + '". Perubahan tersinkron langsung.', 'var(--ok)')
+               : st('Terputus dari Firebase. Mencoba menyambung kembali...', 'var(--er)')));
+}
+
+function push(f){
+  if (!room) return;
+  clearTimeout(timers[f]);
+  timers[f] = setTimeout(async () => {
+    timers[f] = null;
+    try{ await update(ref(db, 'rooms/' + room + '/docs/' + f), {v: FIELDS[f].value, by: uid, t: serverTimestamp()}); }
+    catch(e){ st('Gagal menyimpan: ' + (e.code || e.message), 'var(--er)'); }
+  }, 350);
+}
+FIELDS.py.addEventListener('input', () => push('py'));
+FIELDS.tex.addEventListener('input', () => { drawTex(); push('tex'); });
+Object.values(FIELDS).forEach(el => el.addEventListener('keydown', e => {
+  if (e.key === 'Tab'){ e.preventDefault(); el.setRangeText('    ', el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input')); }
+}));
+
+$('join').onclick = join;
+$('room').addEventListener('keydown', e => { if (e.key === 'Enter') join(); });
+$('share').onclick = async () => {
+  const url = location.href.split('#')[0] + (room ? '#' + room : '');
+  try{ await navigator.clipboard.writeText(url); st('Tautan disalin.', 'var(--ok)'); }catch(e){ st('Salin manual: ' + url); }
+};
+
+// ---- Pyodide: dijalankan lokal di browser masing-masing ----
+let pyodide = null, lastOut = '';
+$('run').onclick = async () => {
+  const out = $('out'), btn = $('run'); btn.disabled = true;
+  try{
+    if (!pyodide){
+      out.textContent = 'Memuat Pyodide (sekitar 10 MB, hanya sekali)...';
+      await new Promise((ok, no) => { const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+      pyodide = await loadPyodide();
+    }
+    const code = FIELDS.py.value;
+    if (/sympy/.test(code)){ out.textContent = 'Memuat SymPy...'; await pyodide.loadPackage('sympy'); }
+    let buf = '';
+    pyodide.setStdout({batched: s => buf += s + '\n'});
+    pyodide.setStderr({batched: s => buf += s + '\n'});
+    await pyodide.runPythonAsync(code);
+    lastOut = buf || '(tanpa keluaran)'; out.textContent = lastOut;
+    $('prev').innerHTML = mix(FIELDS.tex.value) + (lastOut.includes('$') ? '<hr>' + mix(lastOut) : '');
+  }catch(e){ out.textContent = 'Galat: ' + (e.message || e); lastOut = out.textContent; }
+  btn.disabled = false;
+};
+$('pub').onclick = () => {
+  if (!room) return;
+  set(ref(db, 'rooms/' + room + '/out'), {text: lastOut || $('out').textContent, by: uid, name: $('name').value.trim() || 'Anon', t: serverTimestamp()});
+};
+
+FIELDS.py.value = DEFAULTS.py; FIELDS.tex.value = DEFAULTS.tex; drawTex();
+const h = location.hash.slice(1);
+if (h){ $('room').value = h; join(); }
+</script>
+</body>
+</html>
