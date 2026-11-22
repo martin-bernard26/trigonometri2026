@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul Trigonometri: Perkalian dan Penjumlahan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F6;--card:#fff;--ink:#12263A;--mute:#54677A;--line:#CBD6DF;--accent:#0E7C86;--hl:#9A5B00;--hlbg:#FFF1D6;--ok:#1B7F4B;--bad:#B3261E;--okbg:#E3F4EA;--badbg:#FBE7E5;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1822;--card:#152330;--ink:#E6EEF4;--mute:#9FB1C1;--line:#28394A;--accent:#4FC3CC;--hl:#F0B955;--hlbg:#3A2F14;--ok:#5FD08F;--bad:#FF8A80;--okbg:#123423;--badbg:#3F1A18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1822;--card:#152330;--ink:#E6EEF4;--mute:#9FB1C1;--line:#28394A;--accent:#4FC3CC;--hl:#F0B955;--hlbg:#3A2F14;--ok:#5FD08F;--bad:#FF8A80;--okbg:#123423;--badbg:#3F1A18;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 18px 56px}
+h1{font:600 clamp(1.7rem,5vw,2.4rem)/1.2 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+h2{font:600 1.35rem/1.3 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+h3{font-size:1rem;margin:18px 0 8px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs button{font:500 .95rem "IBM Plex Sans",sans-serif;white-space:nowrap;border:1px solid transparent;background:none;color:var(--mute);padding:8px 14px;border-radius:8px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.tabs button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+@media (prefers-color-scheme:dark){.tabs button[aria-selected="true"]{color:#08202A}}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.f{font:italic 400 1.2rem/1.7 "Source Serif 4",Georgia,serif;overflow-x:auto;white-space:nowrap;padding:2px 0}
+.f b{font-style:normal;font-weight:600;color:var(--accent)}
+.note{background:var(--hlbg);border-left:4px solid var(--hl);padding:10px 14px;border-radius:6px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+label{display:flex;flex-direction:column;font-size:.9rem;color:var(--mute);gap:4px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input[type=number]{width:110px}input[type=range]{padding:0;width:180px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res .card{margin:0}.big{font:600 1.6rem "Source Serif 4",Georgia,serif}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+canvas{width:100%;height:250px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details .f{white-space:normal}
+details>div{padding-bottom:12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{margin-top:10px;font-size:.95rem;color:var(--mute)}
+.btn{font:600 .95rem "IBM Plex Sans",sans-serif;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#08202A}}
+.legend span{display:inline-block;margin-right:16px;font-size:.9rem}
+.sw{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Rumus Perkalian dan Penjumlahan Trigonometri</h1>
+<p class="lead">Mengubah hasil kali sinus dan kosinus menjadi jumlah atau selisih, dan sebaliknya. Pelajari rumusnya, telusuri penurunannya, lalu uji sendiri secara numerik dan grafik.</p>
+
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" data-t="rumus" aria-selected="true">Rumus</button>
+<button role="tab" data-t="turun" aria-selected="false">Penurunan</button>
+<button role="tab" data-t="kalk" aria-selected="false">Kalkulator</button>
+<button role="tab" data-t="grafik" aria-selected="false">Grafik</button>
+<button role="tab" data-t="contoh" aria-selected="false">Contoh soal</button>
+<button role="tab" data-t="latih" aria-selected="false">Latihan</button>
+</div>
+
+<section class="panel on" id="p-rumus">
+<h2>Perkalian menjadi penjumlahan</h2>
+<div class="card">
+<div class="f"><b>2 sin A cos B</b> = sin(A + B) + sin(A − B)</div>
+<div class="f"><b>2 cos A sin B</b> = sin(A + B) − sin(A − B)</div>
+<div class="f"><b>2 cos A cos B</b> = cos(A + B) + cos(A − B)</div>
+<div class="f"><b>2 sin A sin B</b> = cos(A − B) − cos(A + B)</div>
+</div>
+<h2>Penjumlahan menjadi perkalian</h2>
+<div class="card">
+<div class="f"><b>sin A + sin B</b> = 2 sin ½(A + B) cos ½(A − B)</div>
+<div class="f"><b>sin A − sin B</b> = 2 cos ½(A + B) sin ½(A − B)</div>
+<div class="f"><b>cos A + cos B</b> = 2 cos ½(A + B) cos ½(A − B)</div>
+<div class="f"><b>cos A − cos B</b> = −2 sin ½(A + B) sin ½(A − B)</div>
+</div>
+<div class="note"><b>Tiga hal yang sering terlewat.</b>
+<br>1. Pada perkalian ke penjumlahan, ruas kiri memuat faktor 2, jadi saat menghitung sin A cos B Anda perlu mengalikan hasilnya dengan ½.
+<br>2. Rumus cos A − cos B diawali tanda minus. Sebaliknya, 2 sin A sin B memakai cos(A − B) di depan.
+<br>3. Pada penjumlahan ke perkalian, sudut yang muncul adalah setengah jumlah dan setengah selisih.</div>
+<h3>Cara memilih rumus</h3>
+<div class="card">Perhatikan hasil akhirnya. Bentuk <i>sin + sin</i> atau <i>cos − cos</i> yang ingin dijadikan hasil kali memakai kelompok kedua. Bentuk hasil kali yang ingin dijadikan jumlah memakai kelompok pertama, dan pilih rumus menurut pasangan fungsinya (sin·cos, cos·sin, cos·cos, atau sin·sin).</div>
+</section>
+
+<section class="panel" id="p-turun">
+<h2>Dari mana rumus ini berasal?</h2>
+<p class="lead">Semuanya bersumber dari rumus jumlah dan selisih dua sudut. Buka tiap bagian untuk melihat langkahnya.</p>
+<details open><summary>Perkalian ke penjumlahan</summary><div>
+<div class="f">sin(A + B) = sin A cos B + cos A sin B</div>
+<div class="f">sin(A − B) = sin A cos B − cos A sin B</div>
+<p>Jumlahkan kedua persamaan: sin(A + B) + sin(A − B) = <b>2 sin A cos B</b>.<br>Kurangkan: sin(A + B) − sin(A − B) = <b>2 cos A sin B</b>.</p>
+<div class="f">cos(A + B) = cos A cos B − sin A sin B</div>
+<div class="f">cos(A − B) = cos A cos B + sin A sin B</div>
+<p>Jumlahkan: cos(A + B) + cos(A − B) = <b>2 cos A cos B</b>.<br>Kurangkan: cos(A + B) − cos(A − B) = −2 sin A sin B, atau <b>2 sin A sin B = cos(A − B) − cos(A + B)</b>.</p>
+</div></details>
+<details><summary>Penjumlahan ke perkalian</summary><div>
+<p>Ambil rumus perkalian ke penjumlahan, lalu misalkan P = A + B dan Q = A − B. Dengan menjumlahkan dan mengurangkan keduanya diperoleh A = ½(P + Q) dan B = ½(P − Q).</p>
+<div class="f">sin P + sin Q = 2 sin A cos B = 2 sin ½(P + Q) cos ½(P − Q)</div>
+<p>Dengan cara yang sama untuk tiga rumus lainnya:</p>
+<div class="f">sin P − sin Q = 2 cos ½(P + Q) sin ½(P − Q)</div>
+<div class="f">cos P + cos Q = 2 cos ½(P + Q) cos ½(P − Q)</div>
+<div class="f">cos P − cos Q = −2 sin ½(P + Q) sin ½(P − Q)</div>
+<p>Nama P dan Q hanya pengganti. Pada modul ini keduanya ditulis kembali sebagai A dan B.</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-kalk">
+<h2>Kalkulator verifikasi</h2>
+<p class="lead">Pilih rumus, isi sudut A dan B dalam derajat, lalu bandingkan nilai ruas kiri dan ruas kanan.</p>
+<div class="row">
+<label>Rumus<select id="sel"></select></label>
+<label>Sudut A (°)<input type="number" id="A" value="75" step="any"></label>
+<label>Sudut B (°)<input type="number" id="B" value="15" step="any"></label>
+</div>
+<div class="card"><div class="f" id="kf"></div><div id="ks" style="color:var(--mute)"></div></div>
+<div class="res">
+<div class="card"><div>Ruas kiri</div><div class="f" id="ln"></div><div class="big" id="lv"></div></div>
+<div class="card"><div>Ruas kanan</div><div class="f" id="rn"></div><div class="big" id="rv"></div></div>
+</div>
+<p id="kd" style="margin-top:14px"></p>
+</section>
+
+<section class="panel" id="p-grafik">
+<h2>Dua kurva yang berimpit</h2>
+<p class="lead">Kedua ruas suatu identitas menghasilkan grafik yang sama. Ubah a dan b untuk melihat bahwa kurva putus-putus selalu menutupi kurva tebal.</p>
+<div class="row">
+<label>Rumus<select id="gm"><option value="p">Perkalian ke penjumlahan</option><option value="s">Penjumlahan ke perkalian</option></select></label>
+<label>a = <span id="av">5</span><input type="range" id="ga" min="1" max="9" value="5"></label>
+<label>b = <span id="bv">2</span><input type="range" id="gb" min="1" max="9" value="2"></label>
+</div>
+<canvas id="cv" aria-label="Grafik dua ruas identitas trigonometri"></canvas>
+<div class="legend card" style="margin-top:12px"><span><i class="sw" id="s1"></i><span id="t1"></span></span><br><span><i class="sw" id="s2" style="background:repeating-linear-gradient(90deg,var(--hl) 0 6px,transparent 6px 10px)"></i><span id="t2"></span></span></div>
+</section>
+
+<section class="panel" id="p-contoh">
+<h2>Contoh soal</h2>
+<details open><summary>1. Hitung sin 75° cos 15°</summary><div>
+<div class="f">sin 75° cos 15° = ½ · 2 sin 75° cos 15°</div>
+<div class="f">= ½ [sin(75° + 15°) + sin(75° − 15°)]</div>
+<div class="f">= ½ (sin 90° + sin 60°) = ½ (1 + ½√3) = <b>½ + ¼√3</b></div></div></details>
+<details><summary>2. Hitung cos 75° cos 15°</summary><div>
+<div class="f">cos 75° cos 15° = ½ [cos 90° + cos 60°]</div>
+<div class="f">= ½ (0 + ½) = <b>¼</b></div></div></details>
+<details><summary>3. Hitung cos 105° + cos 15°</summary><div>
+<div class="f">cos 105° + cos 15° = 2 cos ½(120°) cos ½(90°)</div>
+<div class="f">= 2 cos 60° cos 45° = 2 · ½ · ½√2 = <b>½√2</b></div></div></details>
+<details><summary>4. Hitung sin 75° − sin 15°</summary><div>
+<div class="f">sin 75° − sin 15° = 2 cos ½(90°) sin ½(60°)</div>
+<div class="f">= 2 cos 45° sin 30° = 2 · ½√2 · ½ = <b>½√2</b></div></div></details>
+<details><summary>5. Sederhanakan (sin 5x + sin 3x) / (cos 5x + cos 3x)</summary><div>
+<div class="f">Pembilang = 2 sin 4x cos x</div>
+<div class="f">Penyebut = 2 cos 4x cos x</div>
+<div class="f">Hasil = 2 sin 4x cos x / 2 cos 4x cos x = <b>tan 4x</b></div>
+<p>Faktor 2 cos x dapat dicoret selama cos x ≠ 0.</p></div></details>
+<details><summary>6. Buktikan sin 3x − sin x = 2 cos 2x sin x</summary><div>
+<div class="f">sin 3x − sin x = 2 cos ½(3x + x) sin ½(3x − x)</div>
+<div class="f">= 2 cos 2x sin x &nbsp;(terbukti)</div></div></details>
+</section>
+
+<section class="panel" id="p-latih">
+<h2>Latihan</h2>
+<p class="lead">Pilih jawaban untuk tiap soal. Penjelasan muncul setelah Anda menjawab.</p>
+<div id="quiz"></div>
+<div class="card"><b id="score">Skor: 0 dari 6</b> &nbsp; <button class="btn" id="reset">Ulangi latihan</button></div>
+</section>
+</main>
+
+<script>
+const S=Math.sin,C=Math.cos,R=d=>d*Math.PI/180;
+const fmt=v=>{v=Math.abs(v)<1e-12?0:v;return v.toFixed(6).replace(/\.?0+$/,'')||'0'};
+const $=id=>document.getElementById(id);
+
+// Tab
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));
+  if(b.dataset.t==='grafik')draw();
+});
+
+// Kalkulator
+const F=[
+ {t:'2 sin A cos B = sin(A+B) + sin(A−B)',ln:'2 sin A cos B',rn:'sin(A+B) + sin(A−B)',k:'p',l:(a,b)=>2*S(a)*C(b),r:(a,b)=>S(a+b)+S(a-b)},
+ {t:'2 cos A sin B = sin(A+B) − sin(A−B)',ln:'2 cos A sin B',rn:'sin(A+B) − sin(A−B)',k:'p',l:(a,b)=>2*C(a)*S(b),r:(a,b)=>S(a+b)-S(a-b)},
+ {t:'2 cos A cos B = cos(A+B) + cos(A−B)',ln:'2 cos A cos B',rn:'cos(A+B) + cos(A−B)',k:'p',l:(a,b)=>2*C(a)*C(b),r:(a,b)=>C(a+b)+C(a-b)},
+ {t:'2 sin A sin B = cos(A−B) − cos(A+B)',ln:'2 sin A sin B',rn:'cos(A−B) − cos(A+B)',k:'p',l:(a,b)=>2*S(a)*S(b),r:(a,b)=>C(a-b)-C(a+b)},
+ {t:'sin A + sin B = 2 sin ½(A+B) cos ½(A−B)',ln:'sin A + sin B',rn:'2 sin ½(A+B) cos ½(A−B)',k:'s',l:(a,b)=>S(a)+S(b),r:(a,b)=>2*S((a+b)/2)*C((a-b)/2)},
+ {t:'sin A − sin B = 2 cos ½(A+B) sin ½(A−B)',ln:'sin A − sin B',rn:'2 cos ½(A+B) sin ½(A−B)',k:'s',l:(a,b)=>S(a)-S(b),r:(a,b)=>2*C((a+b)/2)*S((a-b)/2)},
+ {t:'cos A + cos B = 2 cos ½(A+B) cos ½(A−B)',ln:'cos A + cos B',rn:'2 cos ½(A+B) cos ½(A−B)',k:'s',l:(a,b)=>C(a)+C(b),r:(a,b)=>2*C((a+b)/2)*C((a-b)/2)},
+ {t:'cos A − cos B = −2 sin ½(A+B) sin ½(A−B)',ln:'cos A − cos B',rn:'−2 sin ½(A+B) sin ½(A−B)',k:'s',l:(a,b)=>C(a)-C(b),r:(a,b)=>-2*S((a+b)/2)*S((a-b)/2)}
+];
+F.forEach((f,i)=>$('sel').add(new Option(f.t,i)));
+function kalk(){
+  const f=F[+$('sel').value],a=parseFloat($('A').value),b=parseFloat($('B').value);
+  $('kf').textContent=f.t;
+  if(isNaN(a)||isNaN(b)){$('kd').innerHTML='<span class="bad">Isi sudut A dan B dengan angka.</span>';return}
+  const L=f.l(R(a),R(b)),Rr=f.r(R(a),R(b));
+  $('ks').textContent=f.k==='p'?`A + B = ${fmt(a+b)}°, A − B = ${fmt(a-b)}°`:`½(A + B) = ${fmt((a+b)/2)}°, ½(A − B) = ${fmt((a-b)/2)}°`;
+  $('ln').textContent=f.ln;$('rn').textContent=f.rn;
+  $('lv').textContent=fmt(L);$('rv').textContent=fmt(Rr);
+  const d=Math.abs(L-Rr);
+  $('kd').innerHTML=d<1e-9?'<span class="ok">Kedua ruas bernilai sama. Rumusnya berlaku untuk sudut ini.</span>':'<span class="bad">Selisih '+fmt(d)+'.</span>';
+}
+['sel','A','B'].forEach(id=>$(id).addEventListener('input',kalk));kalk();
+
+// Grafik
+function draw(){
+  const cv=$('cv'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  const dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  const cs=getComputedStyle(document.documentElement),col=n=>cs.getPropertyValue(n).trim();
+  const a=+$('ga').value,b=+$('gb').value,m=$('gm').value;
+  $('av').textContent=a;$('bv').textContent=b;
+  const f1=m==='p'?x=>2*S(a*x)*C(b*x):x=>S(a*x)+S(b*x);
+  const f2=m==='p'?x=>S((a+b)*x)+S((a-b)*x):x=>2*S((a+b)*x/2)*C((a-b)*x/2);
+  $('t1').textContent=m==='p'?`2 sin ${a}x cos ${b}x`:`sin ${a}x + sin ${b}x`;
+  $('t2').textContent=m==='p'?`sin ${a+b}x + sin ${a-b}x`:`2 sin ${(a+b)/2}x cos ${(a-b)/2}x`;
+  $('s1').style.background=col('--accent');
+  const X=x=>x/(2*Math.PI)*(w-20)+10,Y=y=>h/2-y*(h/2-14)/2;
+  g.strokeStyle=col('--line');g.lineWidth=1;g.beginPath();
+  [-2,-1,0,1,2].forEach(v=>{g.moveTo(0,Y(v));g.lineTo(w,Y(v))});g.stroke();
+  const plot=(f,c,lw,dash)=>{g.strokeStyle=c;g.lineWidth=lw;g.setLineDash(dash);g.beginPath();
+    for(let i=0;i<=600;i++){const x=i/600*2*Math.PI;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)))}g.stroke();g.setLineDash([])};
+  plot(f1,col('--accent'),5,[]);plot(f2,col('--hl'),2,[7,5]);
+}
+['ga','gb','gm'].forEach(id=>$(id).addEventListener('input',draw));
+addEventListener('resize',draw);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+
+// Latihan
+const Q=[
+ {q:'2 sin 50° cos 10° sama dengan …',o:['sin 60° − sin 40°','cos 60° + cos 40°','sin 60° + sin 40°','cos 40° − cos 60°'],a:2,e:'2 sin A cos B = sin(A+B) + sin(A−B), sehingga hasilnya sin 60° + sin 40°.'},
+ {q:'cos 75° − cos 15° sama dengan …',o:['½√2','−½','−½√2','½'],a:2,e:'cos A − cos B = −2 sin ½(A+B) sin ½(A−B) = −2 sin 45° sin 30° = −½√2.'},
+ {q:'sin 105° + sin 15° sama dengan …',o:['½√3','½√6','½√2','¼√6'],a:1,e:'= 2 sin 60° cos 45° = 2 · ½√3 · ½√2 = ½√6.'},
+ {q:'2 cos 75° cos 15° sama dengan …',o:['1','0','½√3','½'],a:3,e:'2 cos A cos B = cos(A+B) + cos(A−B) = cos 90° + cos 60° = 0 + ½ = ½.'},
+ {q:'sin 5x − sin x sama dengan …',o:['2 sin 3x cos 2x','2 cos 3x sin 2x','−2 cos 3x sin 2x','sin 4x'],a:1,e:'sin A − sin B = 2 cos ½(A+B) sin ½(A−B) = 2 cos 3x sin 2x.'},
+ {q:'(cos 3x + cos x) / (sin 3x + sin x) sama dengan …',o:['tan 2x','cot 2x','cos 2x','sin 2x'],a:1,e:'Pembilang 2 cos 2x cos x dan penyebut 2 sin 2x cos x, sehingga hasilnya cos 2x / sin 2x = cot 2x.'}
+];
+let sc=0;
+function quiz(){
+  sc=0;$('score').textContent='Skor: 0 dari '+Q.length;
+  const box=$('quiz');box.innerHTML='';
+  Q.forEach((q,i)=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<div><b>Soal ${i+1}.</b> ${q.q}</div>`;
+    const ex=document.createElement('div');ex.className='exp';
+    q.o.forEach((t,j)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=t;
+      b.onclick=()=>{
+        c.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right')});
+        if(j===q.a){sc++;ex.innerHTML='<span class="ok">Benar.</span> '+q.e}else{b.classList.add('wrong');ex.innerHTML='<span class="bad">Belum tepat.</span> '+q.e}
+        $('score').textContent='Skor: '+sc+' dari '+Q.length;
+      };
+      c.appendChild(b);
+    });
+    c.appendChild(ex);box.appendChild(c);
+  });
+}
+$('reset').onclick=quiz;quiz();
+</script>
+</body>
+</html>
