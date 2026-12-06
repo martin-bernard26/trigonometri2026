@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul Pertidaksamaan Trigonometri</title>
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--ink:#1d1b2e;--mut:#6b6882;--acc:#5b4bdb;--acc2:#f59e0b;--ok:#16a34a;--bad:#dc2626;--line:#e2e0ef;--soft:#eeebff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14131f;--card:#1e1c2e;--ink:#eceaf8;--mut:#a09db8;--acc:#8b7dff;--acc2:#fbbf24;--line:#35324d;--soft:#2a2746;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14131f;--card:#1e1c2e;--ink:#eceaf8;--mut:#a09db8;--acc:#8b7dff;--acc2:#fbbf24;--line:#35324d;--soft:#2a2746;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,#4f3fd0,#8b5cf6 60%,#f59e0b);color:#fff;padding:48px 20px 56px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}.hero p{margin:0 auto;max-width:620px;opacity:.92}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:99px;font-size:13px;margin-bottom:12px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 14px;border-radius:99px}nav a:hover{background:var(--soft);color:var(--acc)}
+main{max-width:1020px;margin:0 auto;padding:20px 16px 40px}
+section{margin:28px 0}h2{margin:0 0 12px;font-size:26px}h2 span{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(91,75,219,.08)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--acc)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-right:8px;font-size:14px}
+code,.m{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 7px;border-radius:6px;font-size:.93em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ctl b{font-size:13px;color:var(--mut);min-width:70px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:10px;transition:.15s}
+button:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.sm{padding:3px 10px;font-size:13px}
+input[type=range]{accent-color:var(--acc);flex:1;min-width:150px}
+canvas{width:100%;height:auto;background:var(--card);border-radius:12px;border:1px solid var(--line);display:block}
+.res{margin-top:12px;display:grid;gap:10px}
+.box{background:var(--soft);border-radius:12px;padding:12px 14px}.box small{color:var(--mut);display:block}
+.hp{font-size:20px;font-weight:700;color:var(--acc);word-break:break-word}
+.chip{display:inline-block;margin:3px;padding:3px 10px;border-radius:99px;font-size:13px;border:1px solid var(--line);background:var(--card)}
+.chip.y{border-color:var(--ok);color:var(--ok)}.chip.n{border-color:var(--bad);color:var(--bad)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.q{margin:14px 0}.opt{display:block;width:100%;text-align:left;margin:5px 0}.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{margin-top:6px;font-size:14px;color:var(--mut)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:14px;height:8px;border-radius:3px;margin-right:5px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:24px 16px}
+</style></head><body>
+<div class="hero"><div class="tag">Modul Interaktif · Trigonometri</div><h1>Pertidaksamaan Trigonometri</h1><p>Pahami cara menentukan himpunan penyelesaian lewat lingkaran satuan, grafik, dan uji titik, lalu uji sendiri di laboratorium interaktif.</p></div>
+<nav><a href="#konsep">Konsep</a><a href="#lab">Laboratorium</a><a href="#langkah">Langkah</a><a href="#contoh">Contoh</a><a href="#kuis">Kuis</a></nav>
+<main>
+<section id="konsep"><h2>1. <span>Konsep</span> Dasar</h2>
+<div class="grid">
+<div class="card"><h3>Apa itu?</h3>Pertidaksamaan trigonometri adalah pertidaksamaan yang memuat fungsi trigonometri dari variabel x, misalnya <code>sin x ≥ ½</code> atau <code>tan x &lt; 1</code>. Tujuannya mencari semua x yang membuatnya benar.</div>
+<div class="card"><h3>Lingkaran satuan</h3>Pada lingkaran satuan, <code>sin x</code> adalah koordinat-y, <code>cos x</code> adalah koordinat-x, dan <code>tan x</code> adalah y/x. Penyelesaian berupa busur lingkaran yang memenuhi syarat.</div>
+<div class="card"><h3>Periodisitas</h3>sin dan cos berperiode 2π (360°), tan berperiode π (180°). Maka penyelesaian umum ditulis dengan tambahan <code>2kπ</code>, k ∈ ℤ.</div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Pola penting (0 ≤ α ≤ π/2)</h3>
+<code>sin x ≥ sin α</code> ⇒ α ≤ x ≤ π − α &nbsp;·&nbsp; <code>cos x ≥ cos α</code> ⇒ −α ≤ x ≤ α &nbsp;·&nbsp; <code>tan x ≥ tan α</code> ⇒ α ≤ x &lt; π/2 (di dalam satu periode). Tanda ≤ membalik wilayahnya; tanda &gt; atau &lt; membuat ujung interval terbuka.</div></section>
+
+<section id="lab"><h2>2. <span>Laboratorium</span> Interaktif</h2>
+<div class="card">
+<div class="ctl"><b>Fungsi</b><span id="bf"></span></div>
+<div class="ctl"><b>Tanda</b><span id="bo"></span></div>
+<div class="ctl"><b>Nilai k</b><input id="rk" type="range" min="-1.5" max="1.5" step="0.05" value="0.5"><span class="m" id="kv"></span></div>
+<div class="ctl"><b>Nilai umum</b><span id="bp"></span></div>
+<div class="ctl"><b>Satuan</b><button id="u1" class="sm">Derajat</button><button id="u2" class="sm">Radian</button></div>
+<div class="ctl"><b>Titik uji x</b><input id="rx" type="range" min="0" max="360" step="1" value="60"><span class="m" id="xv"></span><button id="play" class="sm">▶ Putar</button></div>
+<canvas id="cv" width="960" height="400"></canvas>
+<div class="legend"><span><i style="background:var(--acc2)"></i>Busur/daerah memenuhi</span><span><i style="background:var(--acc)"></i>Garis y = k</span><span><i style="background:var(--ok)"></i>Titik uji memenuhi</span><span><i style="background:var(--bad)"></i>Tidak memenuhi</span></div>
+<div class="res"><div class="box"><small id="stat"></small></div>
+<div class="box"><small>Himpunan penyelesaian pada [0, 2π]</small><div class="hp" id="hp"></div></div>
+<div class="box"><small>Penyelesaian umum</small><div class="hp" id="gen" style="font-size:17px"></div></div></div>
+</div></section>
+
+<section id="langkah"><h2>3. <span>Langkah</span> Penyelesaian</h2>
+<div class="card" id="steps"></div></section>
+
+<section id="contoh"><h2>4. <span>Contoh</span> Soal</h2>
+<details open><summary>Contoh 1 · sin x ≥ ½ untuk 0 ≤ x ≤ 2π</summary><p>Akar: sin x = ½ ⇒ x = π/6 atau 5π/6. Uji titik: x = π/2 ⇒ sin = 1 ≥ ½ (benar), maka daerah di antara akar memenuhi. <b>HP = [π/6, 5π/6]</b>. <button class="sm" onclick="ex('sin','≥',0.5,'½')">Coba di laboratorium</button></p></details>
+<details><summary>Contoh 2 · cos x &lt; −½ untuk 0 ≤ x ≤ 2π</summary><p>Akar: x = 2π/3 dan 4π/3. Uji x = π ⇒ cos = −1 &lt; −½ (benar). <b>HP = (2π/3, 4π/3)</b>. <button class="sm" onclick="ex('cos','<',-0.5,'−½')">Coba di laboratorium</button></p></details>
+<details><summary>Contoh 3 · tan x ≥ 1 untuk 0 ≤ x ≤ 2π</summary><p>Akar: x = π/4 dan 5π/4; asimtot di π/2 dan 3π/2 (tidak pernah ikut HP). <b>HP = [π/4, π/2) ∪ [5π/4, 3π/2)</b>. <button class="sm" onclick="ex('tan','≥',1,'1')">Coba di laboratorium</button></p></details></section>
+
+<section id="kuis"><h2>5. <span>Kuis</span> Latihan</h2><div class="card" id="quiz"></div></section>
+</main>
+<footer>Disusun oleh Martin Bernard, M.Pd. · IKIP Siliwangi</footer>
+<script>
+const TAU=2*Math.PI,PI=Math.PI,$=i=>document.getElementById(i);
+const st={f:'sin',op:'>',k:0.5,kl:'½',unit:'deg'};
+const R9=v=>Math.round(v*1e9)/1e9;
+const val=(f,x)=>f=='sin'?Math.sin(x):f=='cos'?Math.cos(x):Math.tan(x);
+function okx(x){const v=R9(val(st.f,x)),k=R9(st.k);return st.op=='>'?v>k:st.op=='≥'?v>=k:st.op=='<'?v<k:v<=k}
+const nm=a=>((a%TAU)+TAU)%TAU;
+function crit(){const k=st.k;if(st.f=='tan'){const a=Math.atan(k);return[nm(a),nm(a+PI)]}
+ if(Math.abs(k)>1+1e-9)return[];const kk=Math.max(-1,Math.min(1,k));
+ return st.f=='sin'?[nm(Math.asin(kk)),nm(PI-Math.asin(kk))]:[nm(Math.acos(kk)),nm(-Math.acos(kk))]}
+function solve(){let P=[{x:0},{x:TAU}];crit().forEach(x=>P.push({x,root:1}));
+ if(st.f=='tan')P.push({x:PI/2,asym:1},{x:3*PI/2,asym:1});
+ P.sort((a,b)=>a.x-b.x);const D=[];
+ P.forEach(p=>{const l=D[D.length-1];if(l&&Math.abs(l.x-p.x)<1e-9){l.asym=l.asym||p.asym;l.root=l.root||p.root}else D.push({...p})});
+ const pcs=[];D.forEach((p,i)=>{pcs.push({t:'p',x:p.x,ok:!p.asym&&okx(p.x)});if(i<D.length-1)pcs.push({t:'i',a:p.x,b:D[i+1].x,ok:okx((p.x+D[i+1].x)/2)})});
+ const runs=[];let cur=null;
+ pcs.forEach(c=>{if(c.ok){if(!cur){cur={a:c.t=='p'?c.x:c.a,ca:c.t=='p'};runs.push(cur)}cur.b=c.t=='p'?c.x:c.b;cur.cb=c.t=='p'}else cur=null});
+ return{D,pcs,runs}}
+function A(x){if(st.unit=='deg')return +(x*180/PI).toFixed(2)+'°';
+ if(x<1e-9)return'0';const r=x/PI;
+ for(let d=1;d<=12;d++){const n=Math.round(r*d);if(Math.abs(r*d-n)<1e-7){return(n==1?'':n)+'π'+(d>1?'/'+d:'')}}
+ return x.toFixed(3)+' rad'}
+const per=()=>st.unit=='deg'?'k·360°':'2kπ';
+const ep=x=>{const s=A(x);return s=='0'||s=='0°'?per():s+' + '+per()};
+function txt(r,gen){const f=gen?ep:A;if(Math.abs(r.a-r.b)<1e-9)return'{'+f(r.a)+'}';return(r.ca?'[':'(')+f(r.a)+', '+f(r.b)+(r.cb?']':')')}
+function render(){
+ const S=solve();$('kv').textContent=st.kl||+st.k.toFixed(2);$('rk').value=st.k;
+ $('xv').textContent=A(+$('rx').value*PI/180);
+ const rs=S.runs;
+ $('hp').textContent=!rs.length?'∅ (tidak ada penyelesaian)':(rs.length==1&&rs[0].a==0&&rs[0].b==TAU?'Semua x ∈ [0, 2π]':rs.map(r=>txt(r)).join(' ∪ '));
+ $('gen').textContent=!rs.length?'∅':rs.map(r=>txt(r,1)).join(' ∪ ')+', k ∈ ℤ';
+ const xd=+$('rx').value,xr=xd*PI/180,v=val(st.f,xr),good=okx(xr)&&!(st.f=='tan'&&(xd==90||xd==270));
+ $('stat').innerHTML=`Titik uji x = <b>${A(xr)}</b> → ${st.f} x = <b>${Math.abs(v)>1e6?'tak terdefinisi':v.toFixed(3)}</b>. Pertidaksamaan ${st.f} x ${st.op} ${st.kl||+st.k.toFixed(2)} <b style="color:var(--${good?'ok':'bad'})">${good?'terpenuhi ✓':'tidak terpenuhi ✗'}</b>`;
+ const roots=crit().sort((a,b)=>a-b);
+ $('steps').innerHTML=`<p><span class="num">1</span><b>Ubah ke persamaan.</b> Ganti tanda ketaksamaan dengan “=”: <code>${st.f} x = ${st.kl||+st.k.toFixed(2)}</code></p>
+ <p><span class="num">2</span><b>Cari akar</b> pada [0, 2π]: ${roots.length?roots.map(r=>`<span class="chip">x = ${A(r)}</span>`).join(''):'tidak ada akar (|k| > 1 untuk sin/cos)'}${st.f=='tan'?`<br>Titik tak terdefinisi: <span class="chip">${A(PI/2)}</span><span class="chip">${A(3*PI/2)}</span>`:''}</p>
+ <p><span class="num">3</span><b>Uji titik</b> di tiap interval antar titik kritis:<br>${S.pcs.filter(c=>c.t=='i').map(c=>`<span class="chip ${c.ok?'y':'n'}">(${A(c.a)}, ${A(c.b)}) ${c.ok?'✓':'✗'}</span>`).join('')}</p>
+ <p><span class="num">4</span><b>Tentukan HP.</b> Ambil interval bertanda ✓. Ujung diikutkan (kurung siku) hanya bila tandanya ≥ atau ≤ dan x terdefinisi: <span class="hp" style="font-size:17px">${$('hp').textContent}</span></p>`;
+ draw(xr,good)}
+function draw(xr,good){const c=$('cv'),g=c.getContext('2d'),S=getComputedStyle(document.documentElement),col=n=>S.getPropertyValue(n).trim();
+ g.clearRect(0,0,960,400);g.font='13px system-ui';g.fillStyle=col('--mut');
+ const cx=190,cy=200,R=140,f=st.f,k=st.k;
+ g.lineWidth=1.5;g.strokeStyle=col('--line');g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();
+ g.beginPath();g.moveTo(cx-R-22,cy);g.lineTo(cx+R+22,cy);g.moveTo(cx,cy-R-22);g.lineTo(cx,cy+R+22);g.stroke();
+ g.lineWidth=9;g.strokeStyle=col('--acc2');
+ for(let i=0;i<720;i++){const a=i/720*TAU,b=(i+1.1)/720*TAU;if(okx((a+b)/2)&&!(f=='tan'&&Math.abs(Math.abs(Math.tan((a+b)/2))-1e9)<1e9&&Math.abs(Math.tan((a+b)/2))>1e6)){g.beginPath();g.arc(cx,cy,R,-a,-b,true);g.stroke()}}
+ g.lineWidth=2;g.strokeStyle=col('--acc');g.setLineDash([6,5]);g.beginPath();
+ if(f=='sin'){g.moveTo(cx-R-10,cy-R*k);g.lineTo(cx+R+10,cy-R*k)}
+ else if(f=='cos'){g.moveTo(cx+R*k,cy-R-10);g.lineTo(cx+R*k,cy+R+10)}
+ else{g.moveTo(cx+R,cy-R*3);g.lineTo(cx+R,cy+R*3);g.moveTo(cx,cy);const m=Math.atan(k);g.lineTo(cx+R*3*Math.cos(m)*0+R,cy-R*k)}
+ g.stroke();g.setLineDash([]);
+ const pc=good?col('--ok'):col('--bad'),px=cx+R*Math.cos(xr),py=cy-R*Math.sin(xr);
+ g.strokeStyle=pc;g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(px,py);g.stroke();
+ g.fillStyle=pc;g.beginPath();g.arc(px,py,7,0,TAU);g.fill();
+ // grafik
+ const gx=440,gw=490,y0=200,sy=f=='tan'?50:105,lim=f=='tan'?3:1.6;
+ g.strokeStyle=col('--line');g.lineWidth=1;g.beginPath();g.moveTo(gx,y0);g.lineTo(gx+gw,y0);g.moveTo(gx,y0-170);g.lineTo(gx,y0+170);g.stroke();
+ g.fillStyle=col('--acc2');g.globalAlpha=.22;
+ for(let p=0;p<gw;p+=2){const x=(p+1)/gw*TAU;if(okx(x)&&!(f=='tan'&&Math.abs(Math.tan(x))>1e6))g.fillRect(gx+p,y0-185,2,370)}
+ g.globalAlpha=1;g.fillStyle=col('--mut');
+ [0,.5,1,1.5,2].forEach(t=>{const X=gx+t/2*gw;g.fillText(st.unit=='deg'?t*180+'°':(t==0?'0':(t==1?'π':(t==2?'2π':(t*2)+'π/2'))),X-8,y0+(f=='tan'?16:16));g.fillRect(X-1,y0-4,2,8)});
+ g.strokeStyle=col('--ink');g.lineWidth=2.5;g.beginPath();let pen=false;
+ for(let p=0;p<=gw;p++){const v=val(f,p/gw*TAU);if(Math.abs(v)>lim){pen=false;continue}const Y=y0-v*sy;if(!pen){g.moveTo(gx+p,Y);pen=true}else g.lineTo(gx+p,Y)}g.stroke();
+ const ky=y0-Math.max(-lim,Math.min(lim,k))*sy;g.strokeStyle=col('--acc');g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();g.moveTo(gx,ky);g.lineTo(gx+gw,ky);g.stroke();g.setLineDash([]);
+ g.fillStyle=col('--acc');g.fillText('y = '+(st.kl||+k.toFixed(2)),gx+gw-60,ky-6);
+ if(f=='tan'){g.strokeStyle=col('--mut');g.setLineDash([3,4]);[.5,1.5].forEach(t=>{g.beginPath();g.moveTo(gx+t/2*gw,y0-170);g.lineTo(gx+t/2*gw,y0+170);g.stroke()});g.setLineDash([])}
+ const v=val(f,xr);if(Math.abs(v)<=lim){g.fillStyle=pc;g.beginPath();g.arc(gx+xr/TAU*gw,y0-v*sy,7,0,TAU);g.fill()}
+ g.fillStyle=col('--ink');g.font='bold 14px system-ui';g.fillText('Lingkaran satuan',cx-55,22);g.fillText('Grafik y = '+f+' x',gx+gw/2-60,22)}
+function ctrls(){
+ $('bf').innerHTML=['sin','cos','tan'].map(f=>`<button class="${st.f==f?'on':''}" onclick="st.f='${f}';st.k=Math.max(-1.5,Math.min(1.5,st.k));st.kl=null;presets();ctrls();render()">${f} x</button>`).join('');
+ $('bo').innerHTML=['>','≥','<','≤'].map(o=>`<button class="${st.op==o?'on':''}" onclick="st.op='${o}';ctrls();render()">${o}</button>`).join('');
+ $('u1').className='sm'+(st.unit=='deg'?' on':'');$('u2').className='sm'+(st.unit=='rad'?' on':'');$('rk').max=st.f=='tan'?3:1.5;$('rk').min=st.f=='tan'?-3:-1.5}
+function presets(){const s2=Math.SQRT1_2,s3=Math.sqrt(3)/2,t=Math.sqrt(3);
+ const L=st.f=='tan'?[[-t,'−√3'],[-1,'−1'],[-1/t,'−1/√3'],[0,'0'],[1/t,'1/√3'],[1,'1'],[t,'√3']]:[[-1,'−1'],[-s3,'−½√3'],[-s2,'−½√2'],[-.5,'−½'],[0,'0'],[.5,'½'],[s2,'½√2'],[s3,'½√3'],[1,'1']];
+ $('bp').innerHTML=L.map(([v,l])=>`<button class="sm" onclick="st.k=${v};st.kl='${l}';render()">${l}</button>`).join('')}
+function ex(f,o,k,l){st.f=f;st.op=o;st.k=k;st.kl=l;presets();ctrls();render();$('lab').scrollIntoView()}
+$('rk').oninput=e=>{st.k=+e.target.value;st.kl=null;render()};
+$('rx').oninput=render;$('u1').onclick=()=>{st.unit='deg';ctrls();render()};$('u2').onclick=()=>{st.unit='rad';ctrls();render()};
+let timer=null;$('play').onclick=()=>{if(timer){cancelAnimationFrame(timer);timer=null;$('play').textContent='▶ Putar';return}
+ $('play').textContent='⏸ Berhenti';const step=()=>{let v=+$('rx').value+1;if(v>360)v=0;$('rx').value=v;render();timer=requestAnimationFrame(()=>setTimeout(step,0))};
+ let last=0;const loop=t=>{if(t-last>25){last=t;let v=+$('rx').value+1;if(v>360)v=0;$('rx').value=v;render()}timer=requestAnimationFrame(loop)};timer=requestAnimationFrame(loop)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+// kuis
+const Q=[['Himpunan penyelesaian sin x > ½ untuk 0 ≤ x ≤ 2π adalah…',['(π/6, 5π/6)','[π/6, 5π/6]','(π/3, 2π/3)','(0, π/6) ∪ (5π/6, 2π)'],0,'Akar π/6 dan 5π/6; uji x = π/2 memenuhi, dan tanda > membuat ujung terbuka.'],
+['Himpunan penyelesaian cos x ≤ ½ untuk 0 ≤ x ≤ 2π adalah…',['[0, π/3]','[π/3, 5π/3]','(π/3, 5π/3)','[π/6, 11π/6]'],1,'Akar π/3 dan 5π/3; uji x = π ⇒ cos = −1 ≤ ½. Tanda ≤ membuat ujung tertutup.'],
+['Himpunan penyelesaian tan x ≥ 1 untuk 0 ≤ x < π adalah…',['[π/4, π]','(π/4, π/2)','[π/4, π/2)','[π/4, π/2]'],2,'tan x = 1 di π/4, dan tan tidak terdefinisi di π/2, sehingga ujung π/2 terbuka.'],
+['Himpunan penyelesaian sin x < −½√2 untuk 0 ≤ x ≤ 2π adalah…',['(π/4, 3π/4)','(5π/4, 7π/4)','[5π/4, 7π/4]','(3π/4, 5π/4)'],1,'Nilai sin negatif di kuadran III dan IV; akar 5π/4 dan 7π/4, ujung terbuka.'],
+['Jika k > 1, maka penyelesaian sin x ≥ k adalah…',['Semua bilangan real','Himpunan kosong','x = π/2','x = 0'],1,'Nilai sin x maksimum 1, sehingga tidak ada x yang membuat sin x ≥ k bila k > 1.']];
+let score=0,done=0;
+$('quiz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="fb" id="fb${i}"></div></div>`).join('')+'<div class="box"><b id="sc">Skor: 0 / '+Q.length+'</b></div>';
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.j,q=Q[i];
+ const bs=document.querySelectorAll(`.opt[data-q="${i}"]`);if(bs[0].disabled)return;
+ bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add('right');if(j!=q[2])b.classList.add('wrong');else score++;done++;
+ $('fb'+i).textContent=(j==q[2]?'Benar! ':'Kurang tepat. ')+q[3];$('sc').textContent='Skor: '+score+' / '+Q.length+(done==Q.length?(score==Q.length?' · Luar biasa! 🎉':' · Terus berlatih!'):'')});
+presets();ctrls();render();
+</script></body></html>
